@@ -1,6 +1,6 @@
 # Paper and Figure Workflow
 
-A Codex-first Agent Skill for writing research papers and drawing editable figures. It uses the same evidence to shape the manuscript and Figure 1, so a reader can see the paper's main contribution early. It also works for a single figure, a graphical abstract, a methods schematic, or a results plot.
+An Agent Skill for writing research papers and drawing editable figures. It uses the same evidence to shape the manuscript and Figure 1, so a reader can see the paper's main contribution early. It also works for a single figure, a graphical abstract, a methods schematic, or a results plot.
 
 The skill combines manuscript drafting and claim calibration from Best-Paper-Writing-Skill, role-based precedent search from Fig1 Atlas, and a reproducible TikZ / PGFPlots workflow inspired by tikz-scientific-figures. The archive contains one skill folder, an offline sample of 24 annotated papers across eight figure roles, and an editable example that builds a manuscript with two figures. See [upstream sources and licenses](paper-figure-workflow/NOTICE.md).
 
@@ -72,10 +72,3 @@ latexmk -pdf -halt-on-error main.tex
 ```
 
 Open `main.pdf` to see both figures in context. If `latexmk` is unavailable, run `pdflatex -halt-on-error -interaction=nonstopmode main.tex` twice to resolve cross-references. Edit the figure `.tex` files, the shared style, or the CSV to adapt the example.
-
-## Publish this project on GitHub
-
-1. Extract the ZIP and open the folder that contains `README.md`.
-2. Choose an owner, name, and visibility, then create an empty repository. Leave the README, .gitignore, and license options unset. [New repository](https://github.com/new) · [GitHub's repository creation guide](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
-3. On the new repository's page, choose **uploading an existing file** in Quick setup, or **Add file → Upload files** if a file list is already present. Drag the extracted contents into the upload area. Include `README.md`, `.gitignore`, `paper-figure-workflow/`, and `examples/` at the repository root. If your file manager hides `.gitignore`, reveal hidden files before selecting it. [GitHub's file upload guide](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository#adding-a-file-to-a-repository-on-github)
-4. Enter a commit message such as `Add Paper and Figure Workflow` and commit the upload. Check that the README renders and `paper-figure-workflow/SKILL.md` opens from the file list. Then use your repository URL in the prompt above.
