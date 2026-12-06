@@ -1,0 +1,33 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{figure-style}
+
+\newcommand{\plotdata}{data/telemetry.csv}
+\newcommand{\plotwidth}{12.5cm}
+\newcommand{\plotheight}{4.5cm}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    ybar=5pt, bar width=9pt, width=\plotwidth, height=\plotheight,
+    area legend,
+    axis lines*=left, axis line style={draw=muted},
+    xmin=10, xmax=110, ymin=0, ymax=5,
+    xtick={20,40,60,80,100},
+    ytick={0,1,2,3,4},
+    xlabel={End of 20-minute window (min)}, ylabel={Uploads per window},
+    tick align=outside, tick style={draw=muted},
+    ymajorgrids, grid style={draw=rulegray,line width=0.3pt},
+    font=\sffamily\small, text=ink,
+    legend style={at={(0,1.05)},anchor=south west,draw=none,legend columns=-1,
+      column sep=10pt, inner xsep=0pt},
+  ]
+    \addplot+[draw=muted,fill=white,line width=0.6pt]
+      table[col sep=comma,x=window_end_min,y=periodic] {\plotdata};
+    \addplot+[draw=accent,fill=accent,line width=0.6pt]
+      table[col sep=comma,x=window_end_min,y=adaptive] {\plotdata};
+    \legend{Periodic,Adaptive}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

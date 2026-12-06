@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper and Figure Workflow"
+  short_description: "Draft research papers and editable scientific figures"
+  default_prompt: "Use $paper-figure-workflow to revise my abstract and build an editable Figure 1 around the main claim."

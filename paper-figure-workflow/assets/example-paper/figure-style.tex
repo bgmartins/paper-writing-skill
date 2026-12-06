@@ -1,0 +1,16 @@
+% Shared visual settings for the standalone figures in this example.
+\definecolor{ink}{HTML}{172838}
+\definecolor{muted}{HTML}{4B5C68}
+\definecolor{rulegray}{HTML}{CAD3D9}
+\definecolor{panelgray}{HTML}{F4F6F7}
+\definecolor{accent}{HTML}{0072B2}
+\definecolor{accentlight}{HTML}{E8F4FA}
+
+\tikzset{
+  figure text/.style={font=\sffamily\small, text=ink},
+  figure quiet/.style={figure text, text=muted},
+  figure heading/.style={figure text, font=\sffamily\small\bfseries},
+  figure label/.style={figure text, font=\sffamily\footnotesize\bfseries,
+    draw=rulegray, rounded corners=1pt, inner xsep=4pt, inner ysep=2.2pt},
+  figure arrow/.style={draw=muted, line width=0.6pt, -{Stealth[length=2mm]}}
+}

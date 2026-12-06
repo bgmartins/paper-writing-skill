@@ -1,0 +1,64 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=27mm,vmargin=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+
+\begin{document}
+\begin{center}
+  {\LARGE Conditional uploads for simulated water-level sensing\par}
+  \vspace{4pt}
+  {\small Worked example with synthetic data}
+\end{center}
+
+\noindent\textbf{Abstract.}
+Fixed-rate telemetry uses the same transmission schedule during stable and
+changing conditions. We illustrate a rule that samples water level every five
+minutes and uploads a reading after a change of at least five centimetres or
+after twenty minutes without an upload. On one synthetic 100-minute trace, the
+rule sends 11 readings compared with 20 under a periodic schedule. Both
+schedules use the same local readings.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figure1.pdf}
+  \caption{Conditional uploads reduce transmissions on the illustrative trace
+    while keeping the local sampling interval fixed. (a) A reading is sent
+    when either the change threshold or the heartbeat condition is met.
+    (b) Total uploads on the same 100-minute synthetic trace.}
+  \label{fig:overview}
+\end{figure}
+
+\section{Introduction}
+
+A sensor can record water level more often than its receiver needs an update.
+Periodic uploads send every reading, even while the level is stable.
+Figure~\ref{fig:overview} shows how a change threshold and heartbeat separate
+local sampling from transmission.
+
+\section{Method}
+
+Both schedules sample every five minutes. The adaptive schedule transmits
+after a change of at least five centimetres or after twenty minutes, measured
+from the last transmission. Both schedules start with the same reading and
+transmission at minute zero, outside the comparison window.
+
+\section{Results}
+
+Upload counts fall in four windows and match in the third
+(Figure~\ref{fig:windows}). The comparison uses one synthetic trace and
+leaves battery use and error in remotely reconstructed water levels unevaluated.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics{figure2.pdf}
+  \caption{The difference in upload count varies across the five windows.
+    Bars count transmissions in consecutive 20-minute windows on the same
+    synthetic trace. Each tick gives the end time of its window.}
+  \label{fig:windows}
+\end{figure}
+
+\end{document}

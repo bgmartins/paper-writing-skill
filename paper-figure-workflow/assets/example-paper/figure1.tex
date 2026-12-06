@@ -1,0 +1,57 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\input{figure-style}
+
+% These example values agree with the synthetic trace in data/telemetry.csv.
+\newcommand{\samplinginterval}{5\,min}
+\newcommand{\changethreshold}{5\,cm}
+\newcommand{\heartbeat}{20\,min}
+\newcommand{\periodictotal}{20}
+\newcommand{\adaptivetotal}{11}
+
+\tikzset{
+  upload step/.style={figure heading, draw=rulegray, fill=white, rounded corners=2pt,
+    minimum height=9mm, align=center, inner xsep=4pt},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (0,0) rectangle (15.1,4.35);
+  \fill[panelgray,rounded corners=3pt] (0,0) rectangle (9.67,4.35);
+  \fill[accentlight,rounded corners=3pt] (9.87,0) rectangle (15.1,4.35);
+
+  \node[figure label,anchor=west] at (.34,3.83) {a};
+  \node[figure heading,anchor=west] at (.99,3.83) {Upload rule};
+  \node[figure label,anchor=west] at (10.21,3.83) {b};
+  \node[figure heading,anchor=west] at (10.86,3.83) {Uploads over 100 min};
+
+  \node[upload step,minimum width=2.45cm] (read) at (1.66,2.50)
+    {Read sensor};
+  \node[upload step,minimum width=2.31cm] (compare) at (4.72,2.50)
+    {Apply rule};
+  \node[upload step,minimum width=2.63cm,draw=accent,text=accent] (upload) at (7.85,2.50)
+    {Send reading};
+  \draw[figure arrow] (read) -- (compare);
+  \draw[figure arrow] (compare) -- (upload);
+  \node[figure quiet,align=center,anchor=north] at (1.66,1.91)
+    {Every \samplinginterval};
+  \node[figure quiet,align=center,anchor=north] at (7.85,1.91)
+    {If either check passes};
+
+  \draw[rulegray,line width=0.4pt] (.34,1.27) -- (9.33,1.27);
+  \node[figure text,anchor=west] at (.30,.82)
+    {\textbf{Change} \enspace At least \changethreshold\ since the last upload};
+  \node[figure text,anchor=west] at (.30,.38)
+    {\textbf{Heartbeat} \enspace At least \heartbeat\ since the last upload};
+
+  \node[figure label,fill=white,anchor=west] at (10.21,2.56) {Periodic};
+  \node[figure label,fill=white,anchor=west,text=accent,draw=accent]
+    at (10.21,1.66) {Adaptive};
+  \node[anchor=east,text=ink,font=\sffamily\bfseries\Large] at (14.68,2.58)
+    {\periodictotal};
+  \node[anchor=east,text=accent,font=\sffamily\bfseries\Large] at (14.68,1.68)
+    {\adaptivetotal};
+  \draw[rulegray,line width=0.4pt] (10.21,1.27) -- (14.76,1.27);
+  \node[figure quiet,anchor=west] at (10.19,.67) {Same local readings};
+\end{tikzpicture}
+\end{document}
