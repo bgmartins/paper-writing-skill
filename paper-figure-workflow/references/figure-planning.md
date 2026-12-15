@@ -35,4 +35,6 @@ Treat atlas annotations as leads. Inspect the original figure when accessible an
 
 Give each figure a sentence-level purpose. Use a method figure for the detailed mechanism that would overload Figure 1. Use results figures for comparisons, qualitative examples, uncertainties, and ablations that answer distinct questions. Use a table when exact lookup matters and a plot when shape, separation, or a trend matters. Label a schematic as illustrative, and label missing evidence as pending. Do not populate a scientific panel with guessed measurements, sample images, or statistical significance.
 
+For a quantitative panel in Figure 1 or a later figure, choose the visual comparison before the plotting tool. Use the [Figures4Papers templates](scientific-figure-making/demos.md) for examples of grouped comparisons, learning curves, annotated heatmaps, and other Matplotlib layouts. Check that the selected axes, scales, and summary statistics suit the paper's data. Replace every example value and label before presenting a panel as evidence.
+
 Write a first-pass caption before drawing. Follow its takeaway with panel order and enough conditions to interpret the visual, including any units, error bars, sample size, or crops that affect the interpretation. Match symbols and colors to the manuscript and other figures.

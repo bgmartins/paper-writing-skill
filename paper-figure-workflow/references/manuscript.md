@@ -29,3 +29,5 @@ For substantive rewrites, preserve the author's voice and supply a short change 
 ## Integrate with the manuscript
 
 Keep the template, bibliography workflow, float rules, and project paths already in use. In LaTeX, give each figure a stable label, put it after the caption, and reference it by label. Use the class's supported teaser or full-width placement when appropriate. Inspect the built PDF for actual float order, placement, and legibility. In Markdown, use project-relative paths and include descriptive alt text. Prefer venue requirements when they prescribe the first figure's placement, format, or caption.
+
+For Matplotlib panels, follow the [PGF inclusion example](rendering.md#export-a-matplotlib-plot-for-tikz). Keep the caption and label in the manuscript. Regenerate the fragment whenever the analysis changes and check the values in the abstract, body, tables, and caption against the new plot.
