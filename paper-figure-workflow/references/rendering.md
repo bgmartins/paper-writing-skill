@@ -26,6 +26,43 @@ Include the vector PDF in the manuscript through `graphicx`, or use the existing
 
 If compilation fails, locate the first error in the `.log`. Check the working directory for missing relative inputs and check the package or `\usetikzlibrary` declaration for unrecognized commands. A PDF left by an earlier build does not verify the current source.
 
+## Export a Matplotlib plot for TikZ
+
+Use the [scientific figure guide](scientific-figure-making/index.md) and its [template directory](scientific-figure-making/demos.md) for a Python analysis or multi-panel plot. Use the same evidence, palette, symbols, and print dimensions as the rest of the paper. Keep the data and Python source editable. Regenerate the PGF after each change.
+
+1. Use Python 3 with NumPy and Matplotlib, and a TeX installation with `pdflatex`, PGF/TikZ, `graphicx`, `amsmath`, and Latin Modern. The Cflows Swiss roll and VIGIL concept plots also use SciPy. The monthly trend uses `python-dateutil`. The command `python3 -m pip install numpy matplotlib scipy python-dateutil` covers the Python dependencies for all templates.
+2. From the installed skill or a temporary copy of the same GitHub revision, copy [pgf_export.py](../scripts/pgf_export.py) and the selected `figure_*` folder into the manuscript's `scripts/` directory, preserving their relative paths. Keep sibling modules together. ImmunoStruct imports `raw_data.py` and the MACL overview reads three scenario scripts. Retain the [applicable notices](../NOTICE.md) when sharing adapted templates.
+3. Replace the example data, labels, annotations, and limits. Check TeX-sensitive characters in labels, such as a literal percent sign written as `r"Accuracy (\%)"`. Run the selected script from the manuscript root. It writes one or more files under `figures/`. Choose new output names before running if they would overwrite existing work.
+
+For example, the sweep template writes `figures/results_sweep.pgf`.
+
+```bash
+python3 scripts/figure_RNAGenScape/plot_sweep.py
+```
+
+The exporter writes drawing commands for an enclosing `tikzpicture`. Include the file once inside that environment. The following example scales a wide plot to the available line width.
+
+```latex
+% Preamble
+\usepackage{lmodern,amsmath,graphicx,tikz}
+
+% In the document
+\begin{figure}
+  \centering
+  \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}
+      \input{figures/results_sweep.pgf}%
+    \end{tikzpicture}%
+  }
+  \caption{Property change and success rate over optimization steps.}
+  \label{fig:property-sweep}
+\end{figure}
+```
+
+If the venue specifies fonts, match the exporter's `pgf.preamble` to the manuscript before generating the plot. For plots drawn at final size, omit the `\resizebox` wrapper. Check the effective label size after scaling and split wide grids across rows or figures as needed.
+
+For a custom plot, follow the [worked examples](scientific-figure-making/tutorials.md). Call `configure_pgf()` before creating the figure and `save_pgf(fig, path)` after laying it out. Use vector artists such as `pcolormesh` for small matrices. The exporter rejects raster layers that require extra image files. For dense plots that exceed TeX memory, group repeated marks or build the figure separately and include its verified PDF. Keep measured imagery as a separate source asset.
+
 ## Plot and diagram review
 
 - Read the data files and verify units, transformations, aggregation, and missing values. Use matched scales for comparisons unless a documented reason requires different scales. For log axes, check the domain and label the transformation. Explain uncertainty and sample counts in the caption or nearby methods where needed.
